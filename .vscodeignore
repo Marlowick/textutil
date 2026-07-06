@@ -1,0 +1,9 @@
+src/
+.vscode/
+tsconfig.json
+.gitignore
+.claude/
+node_modules/
+!node_modules/jsonc-parser/
+*.vsix
+package-lock.json

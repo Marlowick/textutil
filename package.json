@@ -1,0 +1,411 @@
+{
+  "name": "devtext",
+  "displayName": "DevText",
+  "description": "JSON/JSONC editing, jq filtering, regex testing, text diff, password generation, PlantUML JSON rendering, and conversion utilities for VS Code.",
+  "version": "1.1.0",
+  "publisher": "Marlowick",
+  "license": "MIT",
+  "icon": "icon.jpg",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Marlowick/devtext"
+  },
+  "bugs": {
+    "url": "https://github.com/Marlowick/devtext/issues"
+  },
+  "homepage": "https://github.com/Marlowick/devtext#readme",
+  "keywords": [
+    "jsonc",
+    "json",
+    "jq",
+    "regex",
+    "formatter",
+    "minify",
+    "tree",
+    "base64",
+    "url",
+    "timestamp",
+    "diff",
+    "compare",
+    "password",
+    "plantuml"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:jsonc",
+    "onLanguage:plaintext",
+    "onCommand:devtext.noop",
+    "onCommand:devtext.toggleJsoncCodeLens",
+    "onCommand:devtext.formatJson",
+    "onCommand:devtext.minifyJson",
+    "onCommand:devtext.openTreeView",
+    "onCommand:devtext.renderJsonAsPlantUml",
+    "onCommand:devtext.runJq",
+    "onCommand:devtext.runRegex",
+    "onCommand:devtext.generatePassword",
+    "onCommand:devtext.selectForCompare",
+    "onCommand:devtext.compareWithSelected",
+    "onCommand:devtext.compareWithSelectedJson",
+    "onCommand:devtext.compareWithSelectedUrl"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devtext.noop",
+        "title": "devtext"
+      },
+      {
+        "command": "devtext.toggleJsoncCodeLens",
+        "title": "Toggle DevText CodeLens for Current File"
+      },
+      {
+        "command": "devtext.formatJson",
+        "title": "Format JSON"
+      },
+      {
+        "command": "devtext.minifyJson",
+        "title": "Minify JSON"
+      },
+      {
+        "command": "devtext.openTreeView",
+        "title": "Open Tree View"
+      },
+      {
+        "command": "devtext.renderJsonAsPlantUml",
+        "title": "Render JSON as PlantUML"
+      },
+      {
+        "command": "devtext.runJq",
+        "title": "Run jq..."
+      },
+      {
+        "command": "devtext.runRegex",
+        "title": "Run Regex..."
+      },
+      {
+        "command": "devtext.generatePassword",
+        "title": "Generate Password"
+      },
+      {
+        "command": "devtext.timestampToDate",
+        "title": "Timestamp → Date"
+      },
+      {
+        "command": "devtext.dateToTimestamp",
+        "title": "Date → Timestamp"
+      },
+      {
+        "command": "devtext.base64Encode",
+        "title": "Base64 Encode"
+      },
+      {
+        "command": "devtext.base64Decode",
+        "title": "Base64 Decode"
+      },
+      {
+        "command": "devtext.urlEncode",
+        "title": "URL Encode"
+      },
+      {
+        "command": "devtext.urlDecode",
+        "title": "URL Decode"
+      },
+      {
+        "command": "devtext.urlParse",
+        "title": "Parse URL"
+      },
+      {
+        "command": "devtext.urlBuild",
+        "title": "Build URL"
+      },
+      {
+        "command": "devtext.unescapeJsonString",
+        "title": "String → JSON"
+      },
+      {
+        "command": "devtext.escapeJsonString",
+        "title": "JSON → String"
+      },
+      {
+        "command": "devtext.selectForCompare",
+        "title": "Select for Compare"
+      },
+      {
+        "command": "devtext.compareWithSelected",
+        "title": "Compare with Selected"
+      },
+      {
+        "command": "devtext.compareWithSelectedJson",
+        "title": "Compare with Selected (JSON Formatted)"
+      },
+      {
+        "command": "devtext.compareWithSelectedUrl",
+        "title": "Compare with Selected (Parsed URL)"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "devtext.main",
+        "label": "DevText"
+      },
+      {
+        "id": "devtext.json",
+        "label": "JSON"
+      },
+      {
+        "id": "devtext.url",
+        "label": "URL"
+      },
+      {
+        "id": "devtext.encodeDecode",
+        "label": "Encode / Decode"
+      },
+      {
+        "id": "devtext.datetime",
+        "label": "Date / Time"
+      },
+      {
+        "id": "devtext.diff",
+        "label": "Diff"
+      },
+      {
+        "id": "devtext.diffFormatted",
+        "label": "Compare with Selected (Formatted)"
+      },
+      {
+        "id": "devtext.regex",
+        "label": "Regex"
+      },
+      {
+        "id": "devtext.generator",
+        "label": "Generator"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "devtext.main",
+          "group": "devtext@1"
+        }
+      ],
+      "devtext.main": [
+        {
+          "submenu": "devtext.json",
+          "group": "devtext_json@1"
+        },
+        {
+          "submenu": "devtext.url",
+          "group": "devtext_url@1"
+        },
+        {
+          "submenu": "devtext.encodeDecode",
+          "group": "devtext_encodeDecode@1"
+        },
+        {
+          "submenu": "devtext.datetime",
+          "group": "devtext_datetime@1"
+        },
+        {
+          "submenu": "devtext.diff",
+          "group": "devtext_diff@1"
+        },
+        {
+          "submenu": "devtext.regex",
+          "group": "devtext_regex@1"
+        },
+        {
+          "submenu": "devtext.generator",
+          "group": "devtext_generator@1"
+        }
+      ],
+      "devtext.json": [
+        {
+          "command": "devtext.renderJsonAsPlantUml",
+          "group": "devtext_json_render@1"
+        },
+        {
+          "command": "devtext.runJq",
+          "group": "devtext_json_run@1"
+        },
+        {
+          "command": "devtext.formatJson",
+          "group": "devtext_json_format@1"
+        },
+        {
+          "command": "devtext.minifyJson",
+          "group": "devtext_json_format@2"
+        },
+        {
+          "command": "devtext.openTreeView",
+          "group": "devtext_json_view@1"
+        },
+        {
+          "command": "devtext.unescapeJsonString",
+          "group": "devtext_json_convert@1"
+        },
+        {
+          "command": "devtext.escapeJsonString",
+          "group": "devtext_json_convert@2"
+        }
+      ],
+      "devtext.url": [
+        {
+          "command": "devtext.urlEncode",
+          "group": "devtext_url_encode@1"
+        },
+        {
+          "command": "devtext.urlDecode",
+          "group": "devtext_url_encode@2"
+        },
+        {
+          "command": "devtext.urlParse",
+          "group": "devtext_url_parse@1"
+        },
+        {
+          "command": "devtext.urlBuild",
+          "group": "devtext_url_parse@2"
+        }
+      ],
+      "devtext.encodeDecode": [
+        {
+          "command": "devtext.base64Encode",
+          "group": "devtext_encodeDecode_base64@1"
+        },
+        {
+          "command": "devtext.base64Decode",
+          "group": "devtext_encodeDecode_base64@2"
+        }
+      ],
+      "devtext.datetime": [
+        {
+          "command": "devtext.timestampToDate",
+          "group": "devtext_datetime@1"
+        },
+        {
+          "command": "devtext.dateToTimestamp",
+          "group": "devtext_datetime@2"
+        }
+      ],
+      "devtext.diff": [
+        {
+          "command": "devtext.selectForCompare",
+          "group": "devtext_diff@1"
+        },
+        {
+          "command": "devtext.compareWithSelected",
+          "group": "devtext_diff@2"
+        },
+        {
+          "submenu": "devtext.diffFormatted",
+          "group": "devtext_diff@3"
+        }
+      ],
+      "devtext.diffFormatted": [
+        {
+          "command": "devtext.compareWithSelectedJson",
+          "group": "devtext_diff@1"
+        },
+        {
+          "command": "devtext.compareWithSelectedUrl",
+          "group": "devtext_diff@2"
+        }
+      ],
+      "devtext.regex": [
+        {
+          "command": "devtext.runRegex",
+          "group": "devtext_regex@1"
+        }
+      ],
+      "devtext.generator": [
+        {
+          "command": "devtext.generatePassword",
+          "group": "devtext_generator@1"
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "title": "DevText",
+    "properties": {
+      "devtext.jq.commands": {
+        "type": "array",
+        "default": [],
+        "description": "jq commands available from the Text Utility > JSON menu.",
+        "items": {
+          "type": "object",
+          "required": ["name", "expression"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Display name of the jq command."
+            },
+            "expression": {
+              "type": "string",
+              "description": "The jq filter expression to execute."
+            }
+          }
+        }
+      },
+      "devtext.regex.rules": {
+        "type": "array",
+        "default": [],
+        "description": "Regex rules available from the Text Utility > Regex menu.",
+        "items": {
+          "type": "object",
+          "required": ["name", "pattern"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Display name of the regex rule."
+            },
+            "pattern": {
+              "type": "string",
+              "description": "The regular expression pattern."
+            },
+            "flags": {
+              "type": "string",
+              "default": "gu",
+              "description": "Regex flags, e.g. gu, i, m. Global flag is required internally and will be added if missing."
+            }
+          }
+        }
+      },
+      "devtext.plantUml.jarPath": {
+        "type": "string",
+        "default": "",
+        "description": "Absolute path to your local plantuml.jar. Used by 'Render JSON as PlantUML'. Requires Java and Graphviz (if plantuml.jar needs it)."
+      },
+      "devtext.jsoncCodeLens.autoEnable": {
+        "type": "boolean",
+        "default": false,
+        "description": "Automatically show the DevText CodeLens in all editors. When disabled, use the 'Toggle DevText CodeLens for Current File' command to enable per file."
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "rm -rf out/test && npm run compile && mocha 'out/test/**/*.test.js'",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.12.12",
+    "@types/vscode": "^1.90.0",
+    "mocha": "^11.7.6",
+    "typescript": "^5.4.5"
+  }
+}
