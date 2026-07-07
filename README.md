@@ -60,6 +60,17 @@ Generate secure random passwords through **DevText → Generator → Generate Pa
 
 Uses Node.js `crypto.randomInt` for randomness.
 
+### cURL Request Execution
+
+Select a curl command and run it directly from VS Code through **DevText → cURL → Run cURL**.
+
+- Parses method (`-X`), headers (`-H`), body (`-d`, `--data-raw`, `--json`, `--data-urlencode`), and cookies (`-b`)
+- Executes the request using Node.js `fetch()` with a 30-second timeout
+- Results open in a side preview panel showing request details, response status, headers, and body
+- Supports comparing two cURL requests side-by-side via **Diff → Compare with Selected (Formatted) → cURL**
+
+Supports common flags including merged short options (`-XPOST`, `-sL`), `--insecure`, `--location`, and many others.
+
 ### Text Diff
 
 Compare selected text across editors or within the same file:
@@ -70,8 +81,9 @@ Compare selected text across editors or within the same file:
 | **Compare with Selected** | Opens a diff view against the stored selection (plaintext) |
 | **Compare with Selected (Formatted) → JSON** | Formats both sides as pretty-printed JSON before diffing |
 | **Compare with Selected (Formatted) → Parsed URL** | Parses both sides as URLs and diffs their JSON structures |
+| **Compare with Selected (Formatted) → cURL** | Executes both cURL commands and diffs their request/response output |
 
-Invalid JSON/URL content on either side is shown raw with an error marker so you can still compare.
+Invalid JSON/URL/curl content on either side is shown raw with an error marker so you can still compare.
 
 ### DevText (Right-Click Menu)
 
@@ -124,6 +136,11 @@ Select text (or use the current document), right-click, and choose from the cate
 | Command | Description |
 |---------|-------------|
 | **Generate Password** | Generate a random password |
+
+**cURL**
+| Command | Description |
+|---------|-------------|
+| **Run cURL** | Parse and execute a selected cURL command, showing results in a side panel |
 
 #### Parse URL / Build URL Workflow
 
@@ -249,6 +266,17 @@ Press `F5` in VS Code to launch an Extension Development Host.
 
 使用 Node.js `crypto.randomInt` 产生随机数。
 
+### cURL 请求执行
+
+选中一条 curl 命令，通过 **DevText → cURL → Run cURL** 直接在 VS Code 中执行。
+
+- 解析 Method（`-X`）、Headers（`-H`）、Body（`-d`, `--data-raw`, `--json`, `--data-urlencode`）和 Cookies（`-b`）
+- 使用 Node.js `fetch()` 发起请求，30 秒超时
+- 结果在侧边预览面板中展示请求详情、响应状态、Headers 和 Body
+- 支持通过 **Diff → Compare with Selected (Formatted) → cURL** 对比两个 cURL 的执行结果
+
+支持常见的合并短参数（`-XPOST`, `-sL`）、`--insecure`、`--location` 等大量 curl 选项。
+
 ### 文本对比
 
 在不同编辑器或同一文件中对比选中文本：
@@ -259,8 +287,9 @@ Press `F5` in VS Code to launch an Extension Development Host.
 | **Compare with Selected** | 与已存储文本对比（plaintext） |
 | **Compare with Selected (Formatted) → JSON** | 两侧先格式化为 JSON 再对比 |
 | **Compare with Selected (Formatted) → Parsed URL** | 两侧解析 URL 为 JSON 结构再对比 |
+| **Compare with Selected (Formatted) → cURL** | 执行两侧的 cURL 命令并对比其请求/响应结果 |
 
-JSON 或 URL 解析失败的一侧会保留原始文本并标注错误，不影响对比。
+JSON、URL 或 cURL 解析失败的一侧会保留原始文本并标注错误，不影响对比。
 
 ### DevText（右键菜单）
 
@@ -313,6 +342,11 @@ JSON 或 URL 解析失败的一侧会保留原始文本并标注错误，不影�
 | 命令 | 说明 |
 |------|------|
 | **Generate Password** | 生成随机密码 |
+
+**cURL**
+| 命令 | 说明 |
+|------|------|
+| **Run cURL** | 解析并执行选中的 cURL 命令，在侧边面板显示结果 |
 
 #### Parse URL / Build URL 工作流
 

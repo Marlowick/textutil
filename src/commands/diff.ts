@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { getSelectedText } from "./utils";
 import { parseUrlToJson } from "./urlUtils";
 
 // ── State ────────────────────────────────────────────────────────────────────
@@ -9,6 +10,14 @@ interface CompareSelection {
 
 let compareSelection: CompareSelection | undefined;
 let nextId = 0;
+
+export function getNextId(): number {
+  return nextId++;
+}
+
+export function getCompareSelection(): CompareSelection | undefined {
+  return compareSelection;
+}
 
 // ── Provider ─────────────────────────────────────────────────────────────────
 
@@ -46,14 +55,6 @@ export class DiffContentProvider implements vscode.TextDocumentContentProvider {
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
-
-function getSelectedText(): string | undefined {
-  const editor = vscode.window.activeTextEditor;
-  if (!editor || editor.selection.isEmpty) {
-    return undefined;
-  }
-  return editor.document.getText(editor.selection);
-}
 
 function formatAsJson(text: string): string {
   try {

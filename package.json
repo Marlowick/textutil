@@ -1,8 +1,8 @@
 {
   "name": "devtext",
   "displayName": "DevText",
-  "description": "JSON/JSONC editing, jq filtering, regex testing, text diff, password generation, PlantUML JSON rendering, and conversion utilities for VS Code.",
-  "version": "1.1.0",
+  "description": "JSON/JSONC editing, jq filtering, regex testing, cURL request execution & comparison, text diff, password generation, PlantUML JSON rendering, and conversion utilities for VS Code.",
+  "version": "1.2.0",
   "publisher": "Marlowick",
   "license": "MIT",
   "icon": "icon.jpg",
@@ -40,20 +40,7 @@
   "activationEvents": [
     "onStartupFinished",
     "onLanguage:jsonc",
-    "onLanguage:plaintext",
-    "onCommand:devtext.noop",
-    "onCommand:devtext.toggleJsoncCodeLens",
-    "onCommand:devtext.formatJson",
-    "onCommand:devtext.minifyJson",
-    "onCommand:devtext.openTreeView",
-    "onCommand:devtext.renderJsonAsPlantUml",
-    "onCommand:devtext.runJq",
-    "onCommand:devtext.runRegex",
-    "onCommand:devtext.generatePassword",
-    "onCommand:devtext.selectForCompare",
-    "onCommand:devtext.compareWithSelected",
-    "onCommand:devtext.compareWithSelectedJson",
-    "onCommand:devtext.compareWithSelectedUrl"
+    "onLanguage:plaintext"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -149,6 +136,14 @@
       {
         "command": "devtext.compareWithSelectedUrl",
         "title": "Compare with Selected (Parsed URL)"
+      },
+      {
+        "command": "devtext.compareWithSelectedCurl",
+        "title": "Compare with Selected (cURL)"
+      },
+      {
+        "command": "devtext.runCurl",
+        "title": "Run cURL"
       }
     ],
     "submenus": [
@@ -187,6 +182,10 @@
       {
         "id": "devtext.generator",
         "label": "Generator"
+      },
+      {
+        "id": "devtext.curl",
+        "label": "cURL"
       }
     ],
     "menus": {
@@ -224,6 +223,10 @@
         {
           "submenu": "devtext.generator",
           "group": "devtext_generator@1"
+        },
+        {
+          "submenu": "devtext.curl",
+          "group": "devtext_curl@1"
         }
       ],
       "devtext.json": [
@@ -316,6 +319,10 @@
         {
           "command": "devtext.compareWithSelectedUrl",
           "group": "devtext_diff@2"
+        },
+        {
+          "command": "devtext.compareWithSelectedCurl",
+          "group": "devtext_diff@3"
         }
       ],
       "devtext.regex": [
@@ -328,6 +335,12 @@
         {
           "command": "devtext.generatePassword",
           "group": "devtext_generator@1"
+        }
+      ],
+      "devtext.curl": [
+        {
+          "command": "devtext.runCurl",
+          "group": "devtext_curl@1"
         }
       ]
     }

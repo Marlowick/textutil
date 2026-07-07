@@ -30,12 +30,15 @@ import {
   compareWithSelectedJsonCommand,
   compareWithSelectedUrlCommand
 } from "./commands/diff";
+import { CurlPreviewContentProvider } from "./curl/previewProvider";
+import { compareWithSelectedCurlCommand, runCurlCommand } from "./commands/curl";
 
 export function activate(context: vscode.ExtensionContext): void {
   const treePreviewProvider = new TreePreviewContentProvider();
   const jqPreviewProvider = new JqPreviewContentProvider();
   const regexPreviewProvider = new RegexPreviewContentProvider();
   const diffContentProvider = new DiffContentProvider();
+  const curlPreviewProvider = new CurlPreviewContentProvider();
 
   const enabledJsoncCodeLensUris = new Set<string>();
   const jsoncCodeLensProvider = new JsoncCodeLensProvider(enabledJsoncCodeLensUris);
@@ -71,6 +74,10 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.workspace.registerTextDocumentContentProvider(
       DiffContentProvider.scheme,
       diffContentProvider
+    ),
+    vscode.workspace.registerTextDocumentContentProvider(
+      CurlPreviewContentProvider.scheme,
+      curlPreviewProvider
     ),
     vscode.commands.registerCommand("devtext.noop", () => undefined),
     vscode.commands.registerCommand("devtext.formatJson", (uri?: vscode.Uri) =>
@@ -135,6 +142,12 @@ export function activate(context: vscode.ExtensionContext): void {
     ),
     vscode.commands.registerCommand("devtext.compareWithSelectedUrl", () =>
       compareWithSelectedUrlCommand(diffContentProvider)
+    ),
+    vscode.commands.registerCommand("devtext.compareWithSelectedCurl", () =>
+      compareWithSelectedCurlCommand(diffContentProvider)
+    ),
+    vscode.commands.registerCommand("devtext.runCurl", () =>
+      runCurlCommand(curlPreviewProvider)
     )
   );
 }

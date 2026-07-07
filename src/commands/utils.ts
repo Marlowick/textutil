@@ -1,5 +1,13 @@
 import * as vscode from "vscode";
 
+export function getSelectedText(): string | undefined {
+  const editor = vscode.window.activeTextEditor;
+  if (!editor || editor.selection.isEmpty) {
+    return undefined;
+  }
+  return editor.document.getText(editor.selection);
+}
+
 export interface CommandEditorTarget {
   editor: vscode.TextEditor;
   document: vscode.TextDocument;
