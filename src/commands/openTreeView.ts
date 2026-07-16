@@ -9,7 +9,7 @@ export async function openTreeViewCommand(
   provider: TreePreviewContentProvider,
   uri?: vscode.Uri
 ): Promise<void> {
-  const document = await getDocumentForCommand(uri, ["json", "jsonc"]);
+  const document = await getDocumentForCommand(uri);
   if (!document) {
     return;
   }

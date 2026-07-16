@@ -4,7 +4,7 @@ import { minifyJsoncText } from "../jsonc/transform";
 import { detectEol, getEditorForCommand, replaceFullDocument } from "./utils";
 
 export async function minifyJsonCommand(uri?: vscode.Uri): Promise<void> {
-  const target = await getEditorForCommand(uri, ["json", "jsonc"]);
+  const target = await getEditorForCommand(uri);
   if (!target) {
     return;
   }

@@ -9,7 +9,7 @@ import {
 import { showParseErrors } from "../jsonc/diagnostics";
 
 export async function formatJsonCommand(uri?: vscode.Uri): Promise<void> {
-  const target = await getEditorForCommand(uri, ["json", "jsonc"]);
+  const target = await getEditorForCommand(uri);
   if (!target) {
     return;
   }

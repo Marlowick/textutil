@@ -19,10 +19,9 @@ export interface EditorFormatOptions {
 }
 
 export async function getEditorForCommand(
-  uri?: vscode.Uri,
-  allowedLanguages: string[] = ["jsonc"]
+  uri?: vscode.Uri
 ): Promise<CommandEditorTarget | undefined> {
-  const document = await getDocumentForCommand(uri, allowedLanguages);
+  const document = await getDocumentForCommand(uri);
   if (!document) {
     return undefined;
   }
@@ -42,8 +41,7 @@ export async function getEditorForCommand(
 }
 
 export async function getDocumentForCommand(
-  uri?: vscode.Uri,
-  allowedLanguages: string[] = ["jsonc"]
+  uri?: vscode.Uri
 ): Promise<vscode.TextDocument | undefined> {
   const document =
     uri === undefined
@@ -52,13 +50,6 @@ export async function getDocumentForCommand(
 
   if (!document) {
     void vscode.window.showErrorMessage("No active editor.");
-    return undefined;
-  }
-
-  if (allowedLanguages.length > 0 && !allowedLanguages.includes(document.languageId)) {
-    void vscode.window.showErrorMessage(
-      `devtext only supports ${allowedLanguages.join("/")} documents in this MVP.`
-    );
     return undefined;
   }
 

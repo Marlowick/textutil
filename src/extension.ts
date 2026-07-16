@@ -1,9 +1,7 @@
 import * as vscode from "vscode";
-import { JsoncCodeLensProvider } from "./codelens/JsoncCodeLensProvider";
 import { formatJsonCommand } from "./commands/formatJson";
 import { minifyJsonCommand } from "./commands/minifyJson";
 import { openTreeViewCommand } from "./commands/openTreeView";
-import { toggleJsoncCodeLensCommand } from "./commands/toggleJsoncCodeLens";
 import { renderJsonAsPlantUmlCommand } from "./commands/plantUmlJson";
 import { runJqCommand } from "./commands/jq";
 import { runRegexCommand } from "./commands/regex";
@@ -40,25 +38,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const diffContentProvider = new DiffContentProvider();
   const curlPreviewProvider = new CurlPreviewContentProvider();
 
-  const enabledJsoncCodeLensUris = new Set<string>();
-  const jsoncCodeLensProvider = new JsoncCodeLensProvider(enabledJsoncCodeLensUris);
-
   context.subscriptions.push(
-    vscode.languages.registerCodeLensProvider(
-      [{ scheme: "file" }, { scheme: "untitled" }],
-      jsoncCodeLensProvider
-    ),
-    vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration("devtext.jsoncCodeLens")) {
-        jsoncCodeLensProvider.refresh();
-      }
-    }),
-    vscode.workspace.onDidCloseTextDocument((document) => {
-      enabledJsoncCodeLensUris.delete(document.uri.toString());
-    }),
-    vscode.commands.registerCommand("devtext.toggleJsoncCodeLens", () =>
-      toggleJsoncCodeLensCommand(enabledJsoncCodeLensUris, jsoncCodeLensProvider)
-    ),
     vscode.workspace.registerTextDocumentContentProvider(
       TreePreviewContentProvider.scheme,
       treePreviewProvider

@@ -2,7 +2,7 @@
   "name": "devtext",
   "displayName": "DevText",
   "description": "JSON/JSONC editing, jq filtering, regex testing, cURL request execution & comparison, text diff, password generation, PlantUML JSON rendering, and conversion utilities for VS Code.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "publisher": "Marlowick",
   "license": "MIT",
   "icon": "icon.jpg",
@@ -47,103 +47,99 @@
     "commands": [
       {
         "command": "devtext.noop",
-        "title": "devtext"
-      },
-      {
-        "command": "devtext.toggleJsoncCodeLens",
-        "title": "Toggle DevText CodeLens for Current File"
+        "title": "DevText"
       },
       {
         "command": "devtext.formatJson",
-        "title": "Format JSON"
+        "title": "DevText: Format JSON"
       },
       {
         "command": "devtext.minifyJson",
-        "title": "Minify JSON"
+        "title": "DevText: Minify JSON"
       },
       {
         "command": "devtext.openTreeView",
-        "title": "Open Tree View"
+        "title": "DevText: Open Tree View"
       },
       {
         "command": "devtext.renderJsonAsPlantUml",
-        "title": "Render JSON as PlantUML"
+        "title": "DevText: Render JSON as PlantUML"
       },
       {
         "command": "devtext.runJq",
-        "title": "Run jq..."
+        "title": "DevText: Run jq..."
       },
       {
         "command": "devtext.runRegex",
-        "title": "Run Regex..."
+        "title": "DevText: Run Regex..."
       },
       {
         "command": "devtext.generatePassword",
-        "title": "Generate Password"
+        "title": "DevText: Generate Password"
       },
       {
         "command": "devtext.timestampToDate",
-        "title": "Timestamp → Date"
+        "title": "DevText: Timestamp to Date"
       },
       {
         "command": "devtext.dateToTimestamp",
-        "title": "Date → Timestamp"
+        "title": "DevText: Date to Timestamp"
       },
       {
         "command": "devtext.base64Encode",
-        "title": "Base64 Encode"
+        "title": "DevText: Base64 Encode"
       },
       {
         "command": "devtext.base64Decode",
-        "title": "Base64 Decode"
+        "title": "DevText: Base64 Decode"
       },
       {
         "command": "devtext.urlEncode",
-        "title": "URL Encode"
+        "title": "DevText: URL Encode"
       },
       {
         "command": "devtext.urlDecode",
-        "title": "URL Decode"
+        "title": "DevText: URL Decode"
       },
       {
         "command": "devtext.urlParse",
-        "title": "Parse URL"
+        "title": "DevText: Parse URL"
       },
       {
         "command": "devtext.urlBuild",
-        "title": "Build URL"
+        "title": "DevText: Build URL"
       },
       {
         "command": "devtext.unescapeJsonString",
-        "title": "String → JSON"
+        "title": "DevText: String to JSON"
       },
       {
         "command": "devtext.escapeJsonString",
-        "title": "JSON → String"
+        "title": "DevText: JSON to String"
       },
       {
         "command": "devtext.selectForCompare",
-        "title": "Select for Compare"
+        "title": "DevText: Select for Compare"
       },
       {
         "command": "devtext.compareWithSelected",
-        "title": "Compare with Selected"
+        "title": "DevText: Compare with Selected"
       },
       {
         "command": "devtext.compareWithSelectedJson",
-        "title": "Compare with Selected (JSON Formatted)"
+        "title": "DevText: Compare with Selected (JSON)"
       },
       {
         "command": "devtext.compareWithSelectedUrl",
-        "title": "Compare with Selected (Parsed URL)"
+        "title": "DevText: Compare with Selected (URL)"
       },
       {
         "command": "devtext.compareWithSelectedCurl",
-        "title": "Compare with Selected (cURL)"
+        "title": "DevText: Compare with Selected (cURL)"
       },
       {
         "command": "devtext.runCurl",
-        "title": "Run cURL"
+        "title": "DevText: Run cURL"
       }
     ],
     "submenus": [
@@ -351,7 +347,7 @@
       "devtext.jq.commands": {
         "type": "array",
         "default": [],
-        "description": "jq commands available from the Text Utility > JSON menu.",
+        "description": "jq commands available from DevText > JSON.",
         "items": {
           "type": "object",
           "required": ["name", "expression"],
@@ -370,7 +366,7 @@
       "devtext.regex.rules": {
         "type": "array",
         "default": [],
-        "description": "Regex rules available from the Text Utility > Regex menu.",
+        "description": "Regex rules available from DevText > Regex.",
         "items": {
           "type": "object",
           "required": ["name", "pattern"],
@@ -395,11 +391,6 @@
         "type": "string",
         "default": "",
         "description": "Absolute path to your local plantuml.jar. Used by 'Render JSON as PlantUML'. Requires Java and Graphviz (if plantuml.jar needs it)."
-      },
-      "devtext.jsoncCodeLens.autoEnable": {
-        "type": "boolean",
-        "default": false,
-        "description": "Automatically show the DevText CodeLens in all editors. When disabled, use the 'Toggle DevText CodeLens for Current File' command to enable per file."
       }
     }
   },
